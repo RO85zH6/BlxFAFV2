@@ -1,0 +1,21 @@
+local function tree(o,p)
+    local c=o:GetChildren() if #c==0 then return end
+    local m=0 for _,v in ipairs(c) do m=math.max(m,#v.Name) end
+    for i,v in ipairs(c) do
+        local s=p..(i==#c and "└ " or "├ ")..v.Name..(" "):rep(m-#v.Name+1).."("..v.ClassName..")"
+        print(s) tree(v,p..(i==#c and "   " or "│  "))
+    end
+end
+
+local d=game:GetService("ReplicatedStorage"):FindFirstChild("FX")
+if d and d:IsA("ModuleScript") then d=d:FindFirstChild("Dragon2") end
+if d and d:IsA("Folder") then d=d:FindFirstChild("Z") end
+if d and d:IsA("Folder") then d=d:FindFirstChild("HeatwaveCharge") end
+if d and d:IsA("BasePart") then
+    print("ReplicatedStorage")
+    print("└ FX (ModuleScript)")
+    print("   └ Dragon2 (Folder)")
+    print("       └ Z (Folder)")
+    print("           └ HeatwaveCharge (Part)")
+    tree(d,"              ")
+end
